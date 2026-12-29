@@ -16,7 +16,7 @@ from pathlib import Path
 LOGIN = "takeshi-io"
 NAME = "Takeshi Dilshan"
 CODE = [
-    ("role", '"Full-Stack Developer"'),
+    ("role", '"Junior Developer"'),
     ("company", '"Chathra Innovations"'),
     ("base", '"Colombo, Sri Lanka"'),
     ("stack", '["TypeScript", "Python"]'),
@@ -27,8 +27,8 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 W = 840
 BG, PANEL, LINE = "#0b1020", "#121a30", "#25304d"
 INK, INK2, MUTED = "#f1f5ff", "#b4c0dc", "#8391b3"
-CYAN, VIOLET, PINK, AMBER = "#22d3ee", "#a78bfa", "#f472b6", "#fbbf24"
-RAMP = ["#0e5c73", "#0f86a3", "#1fb4d1", "#7ce7f7"]  # low -> high, one hue
+BLUE, SKY, SILVER, STEEL = "#2563eb", "#7db4ff", "#dbe4f0", "#94a3b8"
+RAMP = ["#1e3a8a", "#2453d6", "#3b82f6", "#7db4ff"]  # low -> high, one hue
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,Ubuntu,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
@@ -112,11 +112,11 @@ def svg(height, title, body, css="", defs=""):
 def banner():
     h = 270
     defs = "".join(
-        f'<radialGradient id="g{i}"><stop offset="0" stop-color="{c}" stop-opacity=".6"/>'
+        f'<radialGradient id="g{i}"><stop offset="0" stop-color="{c}" stop-opacity="{o}"/>'
         f'<stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>'
-        for i, c in enumerate([VIOLET, CYAN, PINK]))
-    defs += (f'<linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="{CYAN}"/>'
-             f'<stop offset=".5" stop-color="{VIOLET}"/><stop offset="1" stop-color="{PINK}"/></linearGradient>'
+        for i, (c, o) in enumerate([(BLUE, .75), (BLUE, .6), (SILVER, .42)]))
+    defs += (f'<linearGradient id="name" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/>'
+             f'<stop offset=".45" stop-color="{SILVER}"/><stop offset="1" stop-color="{SKY}"/></linearGradient>'
              f'<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">'
              f'<circle cx="2" cy="2" r="1" fill="#fff" opacity=".13"/></pattern>')
     css = """
@@ -141,21 +141,21 @@ def banner():
     p += ['<g class="rise" style="animation-delay:.25s">',
           f'<rect x="{x}" y="{y}" width="{w}" height="{bh}" rx="12" fill="{BG}" fill-opacity=".86" stroke="#fff" stroke-opacity=".16"/>']
     p += [f'<circle cx="{x + 20 + i * 17}" cy="{y + 19}" r="5" fill="{c}"/>'
-          for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"])]
+          for i, c in enumerate([SKY, SILVER, STEEL])]
     p.append(text(x + w - 16, y + 23, "takeshi.ts", 12, MUTED, anchor="end", font=MONO))
 
     def code(row, spans, cursor=False):
         t = "".join(f'<tspan fill="{c}">{escape(s)}</tspan>' for s, c in spans)
-        cur = f'<tspan class="blink" fill="{CYAN}">▌</tspan>' if cursor else ""
+        cur = f'<tspan class="blink" fill="{SKY}">▌</tspan>' if cursor else ""
         return (f'<text class="fade" style="animation-delay:{.5 + row * .16:.2f}s" x="{x + 20}" y="{y + 54 + row * 21}" '
                 f'font-family="{MONO}" font-size="13.5" xml:space="preserve">{t}{cur}</text>')
 
-    p.append(code(0, [("const ", PINK), ("takeshi", CYAN), (" = {", INK2)]))
+    p.append(code(0, [("const ", SKY), ("takeshi", "#ffffff"), (" = {", STEEL)]))
     for i, (k, v) in enumerate(CODE, 1):
-        p.append(code(i, [(f"  {k}", VIOLET), (": ", INK2), (v, AMBER), (",", INK2)]))
-    p.append(code(len(CODE) + 1, [("};", INK2)], True))
+        p.append(code(i, [(f"  {k}", SKY), (": ", STEEL), (v, SILVER), (",", STEEL)]))
+    p.append(code(len(CODE) + 1, [("};", STEEL)], True))
     p.append("</g>")
-    return svg(h, f"{NAME}, Full-Stack Developer at Chathra Innovations", "".join(p), css, defs)
+    return svg(h, f"{NAME}, Junior Developer at Chathra Innovations", "".join(p), css, defs)
 
 
 def stats(total, days):
@@ -163,10 +163,10 @@ def stats(total, days):
     best = max(days, key=lambda d: d[1])
     active = sum(1 for _, n in days if n)
     tiles = [
-        (CYAN, "Contributions", f"{total:,}", f"across {active} active days"),
-        (AMBER, "Current streak", f"{current[0]} day{'s' * (current[0] != 1)}", span(current)),
-        (PINK, "Longest streak", f"{longest[0]} day{'s' * (longest[0] != 1)}", span(longest)),
-        (VIOLET, "Best day", f"{best[1]:,}", f"contributions on {short(best[0])}" if best[1] else "Still to come"),
+        (BLUE, "Contributions", f"{total:,}", f"across {active} active days"),
+        (SKY, "Current streak", f"{current[0]} day{'s' * (current[0] != 1)}", span(current)),
+        (SILVER, "Longest streak", f"{longest[0]} day{'s' * (longest[0] != 1)}", span(longest)),
+        (STEEL, "Best day", f"{best[1]:,}", f"contributions on {short(best[0])}" if best[1] else "Still to come"),
     ]
     p, gap, pad = [], 14, 20
     tw = (W - 2 * pad - 3 * gap) / 4
@@ -259,11 +259,11 @@ def rhythm(days):
     pts = [(px(i), py(n)) for i, (_, n) in enumerate(recent)]
     line = "M" + "L".join(f"{a:.1f},{b:.1f}" for a, b in pts)
     p.append(f'<path class="fade" style="animation-delay:1.1s" d="{line}L{x1},{base}L{x0},{base}Z" fill="url(#area)"/>'
-             f'<path class="draw" pathLength="1" d="{line}" fill="none" stroke="{VIOLET}" stroke-width="2.5" '
+             f'<path class="draw" pathLength="1" d="{line}" fill="none" stroke="{SKY}" stroke-width="2.5" '
              f'stroke-linejoin="round" stroke-linecap="round"/>')
     ex, ey = pts[-1]
     p.append(f'<circle class="fade" style="animation-delay:1.6s" cx="{ex:.1f}" cy="{ey:.1f}" r="5" '
-             f'fill="{VIOLET}" stroke="{PANEL}" stroke-width="2"/>')
+             f'fill="{SKY}" stroke="{PANEL}" stroke-width="2"/>')
 
     names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     totals = [sum(n for d, n in days if d.weekday() == i) for i in range(7)]
@@ -275,11 +275,11 @@ def rhythm(days):
         p.append(text(568, y + 11.5, name, 12.5, INK2))
         if n:
             p.append(f'<path class="grow" style="transform-origin:606px 0;animation-delay:{.3 + i * .09:.2f}s" '
-                     f'd="M606,{y}h{max(bw - 4, 0):.1f}q4,0 4,4v6q0,4 -4,4h-{max(bw - 4, 0):.1f}z" fill="{PINK}"/>')
+                     f'd="M606,{y}h{max(bw - 4, 0):.1f}q4,0 4,4v6q0,4 -4,4h-{max(bw - 4, 0):.1f}z" fill="{BLUE}"/>')
         p.append(text(606 + bw + (8 if n else 0), y + 11.5, str(n), 12.5, INK, 600))
     css = ".draw{stroke-dasharray:1;animation:draw 1.8s ease-out both}\n.grow{animation:grow .8s cubic-bezier(.2,.8,.2,1) both}"
-    defs = (f'<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLET}" '
-            f'stop-opacity=".42"/><stop offset="1" stop-color="{VIOLET}" stop-opacity=".02"/></linearGradient>')
+    defs = (f'<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{SKY}" '
+            f'stop-opacity=".42"/><stop offset="1" stop-color="{SKY}" stop-opacity=".02"/></linearGradient>')
     return svg(h, "Contributions per day for the last 31 days, and by weekday", "".join(p), css, defs)
 
 
